@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Попробуй кусочек — Тихая мастерская</title>
+  <style>
+    body { background: #F7F5EF; color: #2E2E2E; font: 20px Arial; margin: 0; padding: 40px; }
+    h1, h2 { color: #3F6B57; }
+    a { color: #2F5D7C; }
+    .box { background: white; border: 3px solid #A8C0CE; border-radius: 16px; padding: 24px; max-width: 560px; }
+    .box img { width: 280px; max-width: 100%; border-radius: 10px; }
+    button { background: #3F6B57; color: white; border: 0; border-radius: 10px; padding: 14px 24px; font: 18px Arial; margin: 0 8px 8px 0; }
+    button:hover { background: #2F5D7C; }
+    .home { display: inline-block; font: bold 18px "PT Sans", "Trebuchet MS", Arial, sans-serif; color: #1F5A43; background: #C9DCE6; border: 3px solid white; border-radius: 50px; padding: 9px 20px; text-decoration: none; box-shadow: 0 4px 10px rgba(47, 93, 124, .3); }
+    .home:hover { background: #D5DFD0; border-color: #3F6B57; }
+    @media (max-width: 600px) { body { padding: 16px; } .home { font-size: 16px; padding: 7px 14px; } .box { padding: 18px; } }
+    /* tekst-telefon */
+    @media (max-width: 600px) { body { font-size: 16px; line-height: 1.45; } h1 { font-size: 27px; margin: 18px 0 8px; } h2 { font-size: 21px; margin: 16px 0 8px; } p { margin: 0 0 12px; } button { font-size: 16px; padding: 11px 18px; } }
+    .top { display: flex; align-items: center; gap: 14px; }
+  </style>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+  <p class="top"><img src="images/logo.png" alt="" width="68" height="68"><a class="home" href="index.html">← На главную</a></p>
+  <h1>Попробуй кусочек</h1>
+  <p>Шесть маленьких проб. Правильных ответов нет. Можно не спешить.</p>
+  <div class="box" id="box"></div>
+
+  <script>
+    // Список проб. Тексты заданий можно менять
+    const proby = [
+      { name: "Рисование",        pic: "risovanie", task: "Нарисуй на листе три волны разного цвета." },
+      { name: "Полимерная глина", pic: "glina",     task: "Скатай шарик из пластилина. Сплющи его в листик." },
+      { name: "Шитьё",            pic: "shitye",    task: "Нарисуй на бумаге юбку для куклы. Вырежи её вместе со взрослым." },
+      { name: "Вязание",          pic: "vyazanie",  task: "Возьми толстую нитку. Сделай пальцами пять петелек." },
+      { name: "Полезные навыки",  pic: "navyki",    task: "Возьми большую пуговицу. Продень в неё шнурок крест-накрест." },
+      { name: "Макраме",          pic: "makrame",   task: "Возьми верёвку. Завяжи три узелка подряд." }
+    ];
+
+    const box = document.getElementById("box");
+    let nomer = 0;       // какая проба сейчас
+    let otvety = [];     // ответы ребёнка
+
+    // Показать одну пробу
+    function pokazat() {
+      const p = proby[nomer];
+      box.innerHTML =
+        "<p>Проба " + (nomer + 1) + " из " + proby.length + "</p>" +
+        "<img src='images/" + p.pic + ".jpg' alt=''>" +
+        "<h2>" + p.name + "</h2>" +
+        "<p>" + p.task + "</p>" +
+        "<p><b>Как тебе?</b></p>" +
+        "<button onclick='otvet(2)'>Нравится</button>" +
+        "<button onclick='otvet(1)'>Не знаю</button>" +
+        "<button onclick='otvet(0)'>Не моё</button>" +
+        (nomer > 0 ? "<p><a href='#' onclick='nazad(); return false'>Назад</a></p>" : "");
+    }
+
+    // Запомнить ответ и перейти дальше
+    function otvet(ball) {
+      otvety[nomer] = ball;
+      nomer = nomer + 1;
+      if (nomer < proby.length) { pokazat(); } else { itog(); }
+    }
+
+    function nazad() { nomer = nomer - 1; pokazat(); }
+
+    function zanovo() { nomer = 0; otvety = []; pokazat(); }
+
+    // Показать, что понравилось
+    function itog() {
+      const nravitsya = proby.filter((p, i) => otvety[i] === 2);
+      const mozhet    = proby.filter((p, i) => otvety[i] === 1);
+      const spisok = s => "<ul>" + s.map(p => "<li>" + p.name + "</li>").join("") + "</ul>";
+      let html = "<h2>Готово!</h2>";
+      if (nravitsya.length > 0) { html += "<p><b>Тебе понравилось:</b></p>" + spisok(nravitsya); }
+      if (mozhet.length > 0)    { html += "<p><b>Можно попробовать ещё раз:</b></p>" + spisok(mozhet); }
+      if (nravitsya.length + mozhet.length === 0) { html += "<p>Сегодня ничего не подошло. Так бывает. Попробуй в другой день.</p>"; }
+      html += "<p><a href='index.html#classes'>Посмотреть мастер-классы</a></p>" +
+              "<button onclick='zanovo()'>Пройти ещё раз</button>";
+      box.innerHTML = html;
+    }
+
+    pokazat();
+  </script>
+</body>
+</html>

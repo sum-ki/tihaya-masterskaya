@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихая мастерская</title>
+  <style>
+    body { background: #F7F5EF; color: #2E2E2E; font: 20px Arial; margin: 0; padding: 40px; }
+    h1, h2 { color: #3F6B57; }
+    nav a { color: #2F5D7C; margin-right: 28px; }
+    .cards { display: flex; flex-wrap: wrap; gap: 24px; }
+    .card { background: white; border: 3px solid #A8C0CE; border-radius: 16px; padding: 24px; width: 280px; display: flex; flex-direction: column; }
+    .card p:first-of-type { flex-grow: 1; } .card img { width: 100%; border-radius: 10px; }
+    .btn { text-decoration: none; }
+    button, .btn { background: #3F6B57; color: white; border: 0; border-radius: 10px; padding: 14px 24px; font-size: 18px; margin-top: auto; align-self: flex-start; }
+    button:hover, .btn:hover { background: #2F5D7C; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { margin: 0; }
+    nav img { height: 62px; display: block; border: 3px solid white; border-radius: 50px; box-shadow: 0 5px 12px rgba(47, 93, 124, 0.35); }
+    nav a:hover img { border-color: #3F6B57; box-shadow: 0 2px 5px rgba(47, 93, 124, 0.35); }
+    .about { background: white; border-radius: 16px; padding: 12px 32px; max-width: 760px; line-height: 1.5; }
+    @media (max-width: 600px) { body { padding: 16px; } .card { width: 100%; box-sizing: border-box; } .about { padding: 8px 18px; } nav img { height: 60px; } }
+    /* menu-telefon */
+    @media (max-width: 600px) { nav { gap: 10px 6px; } nav img { height: 38px; border-width: 2px; } }
+    .slide-link { display: block; color: inherit; text-decoration: none; }
+    .slide-link:hover figcaption { color: #2F5D7C; text-decoration: underline; }
+    .slide-link:focus-visible { outline: 3px solid #2F5D7C; outline-offset: -4px; }
+    /* tekst-telefon */
+    @media (max-width: 600px) { body { font-size: 16px; line-height: 1.45; } h1 { font-size: 27px; margin: 18px 0 8px; } h2 { font-size: 21px; margin: 22px 0 10px; } h3 { font-size: 18px; margin: 14px 0 6px; } p { margin: 0 0 12px; } .about { padding: 2px 18px 8px; line-height: 1.45; } .card { padding: 18px; } button, .btn { font-size: 16px; padding: 11px 18px; } .slider { margin: 18px 0; } }
+    .brand { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+    .brand h1 { margin: 0; }
+    @media (max-width: 600px) { .brand { gap: 12px; margin: 18px 0 8px; } .brand img { width: 68px; height: 68px; } }
+    /* shapka-sverhu */
+    .brand { margin: 0 0 24px; }
+    .brand p { margin: 6px 0 0; }
+    @media (max-width: 600px) { .brand { margin: 0 0 14px; } .brand p { margin: 2px 0 0; } }
+  </style>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="slider.css">
+</head>
+<body>
+  <div class="brand"><img src="images/logo.png" alt="" width="96" height="96"><div><h1>Тихая мастерская</h1><p>Учим ремеслу спокойно и по шагам</p></div></div>
+
+  <nav>
+    <a href="#classes"><img src="images/menu_klassy.png" alt="Мастер-классы"></a>
+    <a href="proba.html"><img src="images/menu_proba.png" alt="Попробуй кусочек"></a>
+    <a href="#shop"><img src="images/menu_magazin.png" alt="Магазин"></a>
+    <a href="#contacts"><img src="images/menu_kontakty.png" alt="Контакты"></a>
+    <a href="kabinet.php"><img src="images/menu_kabinet.png" alt="Личный кабинет"></a>
+  </nav>
+
+  <div class="slider" id="slider">
+    <div class="slides">
+      <figure class="slide on"><a class="slide-link" href="#tovar_krolik"><img src="images/tovar_krolik.jpg" alt="Вязаный кролик"><figcaption>Вязаный кролик</figcaption></a></figure>
+      <figure class="slide"><a class="slide-link" href="#tovar_brelok"><img src="images/tovar_brelok.jpg" alt="Брелок на сумку"><figcaption>Брелок на сумку</figcaption></a></figure>
+      <figure class="slide"><a class="slide-link" href="#tovar_otkrytka"><img src="images/tovar_otkrytka.jpg" alt="Новогодняя открытка"><figcaption>Новогодняя открытка</figcaption></a></figure>
+      <figure class="slide"><a class="slide-link" href="#makrame"><img src="images/makrame.jpg" alt="Корзинка и сумка макраме"><figcaption>Макраме</figcaption></a></figure>
+    </div>
+    <div class="slider-btns">
+      <button id="nazad">Назад</button>
+      <button id="pauza">Пауза</button>
+      <button id="vpered">Вперёд</button>
+    </div>
+  </div>
+
+  <div class="about">
+    <h2>Для кого эта мастерская</h2>
+    <p>Для детей и подростков с расстройствами аутистического спектра (РАС), которым подходит спокойный и последовательный формат творческих занятий. Для их родителей и близких.</p>
+    <p>Каждый ребёнок индивидуален. Кому-то бывает сложнее общаться, пробовать новое или находить занятия по душе. Мы создаём пространство, где можно двигаться в своём темпе и открывать собственные способности.</p>
+    <h2>Что здесь можно делать</h2>
+    <p><b>Попробовать.</b> Небольшие творческие пробы помогают понять, что интересно и нравится.</p>
+    <p><b>Научиться.</b> Рисовать, лепить, шить, вязать. Спокойно, последовательно и по шагам.</p>
+    <p><b>Показать.</b> Готовые работы можно увидеть в нашем магазине.</p>
+    <h2>Зачем это нужно</h2>
+    <p>Мы хотим помочь детям освоить полезные навыки, научиться создавать вещи своими руками и почувствовать радость от собственного результата.</p>
+    <p>Возможно, любимое занятие со временем перерастёт в профессию или даже станет источником заработка во взрослой жизни.</p>
+    <p>Здесь никто не торопит, не сравнивает и не ставит оценок. У каждого свой темп и свой путь.</p>
+  </div>
+
+  <h2 id="classes">Мастер-классы</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="images/risovanie.jpg" alt="Кисти, краски и рисунок">
+      <h3>Рисование</h3>
+      <p>Нарисуй свою первую открытку</p>
+      <a class="btn" href="zapis.php?klass=Рисование">Записаться</a>
+    </div>
+
+    <div class="card">
+      <img src="images/glina.jpg" alt="Брелок и фигурка из глины">
+      <h3>Полимерная глина</h3>
+      <p>Слепи брелок на сумку</p>
+      <a class="btn" href="zapis.php?klass=Полимерная глина">Записаться</a>
+    </div>
+
+    <div class="card">
+      <img src="images/shitye.jpg" alt="Ткань, ножницы и выкройка">
+      <h3>Шитьё</h3>
+      <p>Сшей свою первую юбку</p>
+      <a class="btn" href="zapis.php?klass=Шитьё">Записаться</a>
+    </div>
+
+    <div class="card">
+      <img src="images/vyazanie.jpg" alt="Вязаный зайчик и клубок">
+      <h3>Вязание</h3>
+      <p>Свяжи крючком маленького кролика</p>
+      <a class="btn" href="zapis.php?klass=Вязание">Записаться</a>
+    </div>
+
+    <div class="card">
+      <img src="images/navyki.jpg" alt="Пуговица, иголка и нитка">
+      <h3>Полезные навыки</h3>
+      <p>Пришей пуговицу тремя разными способами</p>
+      <a class="btn" href="zapis.php?klass=Полезные навыки">Записаться</a>
+    </div>
+
+
+    <div class="card" id="makrame">
+      <img src="images/makrame.jpg" alt="Плетёная корзинка и сумка макраме">
+      <h3>Макраме</h3>
+      <p>Сплети корзинку или сумку</p>
+      <a class="btn" href="zapis.php?klass=Макраме">Записаться</a>
+    </div>
+  </div>
+
+  <h2 id="shop">Магазин</h2>
+  <div class="cards">
+    <div class="card" id="tovar_brelok">
+      <img src="images/tovar_brelok.jpg" alt="Брелок и фигурка из глины">
+      <h3>Брелок-обвес на сумку</h3>
+      <p>Полимерная глина, ручная работа</p>
+      <p><b>500 ₽</b></p>
+      <button>Заказать</button>
+    </div>
+
+    <div class="card" id="tovar_krolik">
+      <img src="images/tovar_krolik.jpg" alt="Вязаный кролик и клубок">
+      <h3>Маленький кролик</h3>
+      <p>Связан крючком, ручная работа</p>
+      <p><b>1500 ₽</b></p>
+      <button>Заказать</button>
+    </div>
+
+    <div class="card" id="tovar_otkrytka">
+      <img src="images/tovar_otkrytka.jpg" alt="Открытка Новый год">
+      <h3>Открытка Новый год</h3>
+      <p>Из бумаги и декора, для самых любимых</p>
+      <p><b>300 ₽</b></p>
+      <button>Заказать</button>
+    </div>
+  </div>
+
+  <h2 id="contacts">Контакты</h2>
+  <p>Напишите нам: masterskay@yandex.ru</p>
+  <script src="slider.js"></script>
+</body>
+</html>

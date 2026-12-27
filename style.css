@@ -1,0 +1,68 @@
+/* Общий стиль страниц с формами. Палитра «Море и лес» */
+* { box-sizing: border-box; }
+body { background: #F7F5EF; color: #2E2E2E; font: 18px/1.5 Arial, sans-serif; margin: 0; padding: 24px 40px 60px; }
+h1, h2 { color: #3F6B57; line-height: 1.25; }
+h2 { font-size: 22px; margin: 0 0 10px; }
+a { color: #2F5D7C; }
+header { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+header a:first-child { font-weight: bold; font-size: 22px; color: #3F6B57; text-decoration: none; }
+header form { margin: 0; }
+.note { background: #E3EBDF; border-radius: 10px; padding: 10px 16px; max-width: 640px; }
+.box, .item { background: white; border: 3px solid #A8C0CE; border-radius: 16px; padding: 24px; }
+.box { max-width: 560px; }
+label, legend { display: block; font-weight: bold; margin-top: 18px; }
+input, select, textarea { width: 100%; font: inherit; padding: 12px; margin-top: 6px; border: 2px solid #7C97A6; border-radius: 10px; background: white; color: #2E2E2E; }
+fieldset { border: 0; padding: 0; margin: 18px 0 0; }
+.radio { font-weight: normal; margin-top: 8px; }
+.radio input { width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: middle; }
+.hint { margin: 4px 0 0; font-size: 16px; color: #555; }
+.bad { border-color: #A33B2E; }
+.err { color: #A33B2E; margin: 6px 0 0; }
+button, .btn { display: inline-block; background: #3F6B57; color: white; border: 0; border-radius: 10px; padding: 14px 24px; font: 18px Arial, sans-serif; margin-top: 20px; text-decoration: none; cursor: pointer; transition: background .2s; }
+button:hover, .btn:hover { background: #2F5D7C; }
+button.link { background: none; color: #2F5D7C; padding: 0; margin: 0; text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #2F5D7C; outline-offset: 2px; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1100px; }
+.item p { margin: 8px 0; }
+.item label { margin-top: 12px; }
+.status { display: inline-block; border-radius: 20px; padding: 4px 14px; background: #DCE7EE; }
+.status.s2 { background: #D3E3D0; }
+.status.s3 { background: #ECE7DB; }
+.filter { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.filter label { margin: 0; }
+.filter button { margin: 0; }
+.toast { background: #3F6B57; color: white; border-radius: 12px; padding: 16px 20px; max-width: 640px; animation: show .4s; }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+.pages { margin-top: 24px; display: flex; gap: 10px; }
+.pages a { padding: 8px 14px; border: 2px solid #A8C0CE; border-radius: 8px; background: white; }
+.pages a[aria-current] { background: #3F6B57; color: white; }
+@media (max-width: 600px) {
+  body { padding: 16px 16px 40px; }
+  .box, .item { padding: 18px; }
+  .list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Личный кабинет */
+body { max-width: 1140px; margin: 0 auto; }
+.kab { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 28px; }
+.kab img { height: 72px; display: block; border: 3px solid white; border-radius: 50px; box-shadow: 0 5px 12px rgba(47, 93, 124, .35); }
+.kab a:hover img, .kab a[aria-current] img { border-color: #3F6B57; }
+.hello { display: flex; align-items: center; gap: 28px; margin-bottom: 28px; }
+.hello img { width: 260px; border-radius: 16px; }
+@media (max-width: 600px) { .kab img { height: 56px; } .hello { display: block; } .hello img { width: 100%; max-width: 260px; } }
+
+/* Верхнее меню в стиле кнопок */
+header a, header button.link { font: bold 18px "PT Sans", "Trebuchet MS", Arial, sans-serif; color: #1F5A43; background: #C9DCE6; border: 3px solid white; border-radius: 50px; padding: 9px 20px; text-decoration: none; box-shadow: 0 4px 10px rgba(47, 93, 124, .3); }
+header a:hover, header button.link:hover { background: #D5DFD0; border-color: #3F6B57; }
+header a:first-child { background: none; border: 0; box-shadow: none; padding: 0; font-size: 26px; color: #3F6B57; }
+header button.link { background: #D5DFD0; }
+@media (max-width: 600px) { header { gap: 10px; } header a, header button.link { font-size: 16px; padding: 7px 14px; } header a:first-child { width: 100%; font-size: 24px; } }
+
+/* kab-telefon */
+@media (max-width: 600px) { .kab { gap: 10px 8px; } .kab img { height: 42px; border-width: 2px; } }
+
+/* tekst-telefon */
+@media (max-width: 600px) { body { font-size: 16px; line-height: 1.45; } h1 { font-size: 27px; margin: 18px 0 12px; } h2 { font-size: 20px; } .hint { font-size: 14px; } label, legend { margin-top: 14px; } input, select, textarea { padding: 10px; } button, .btn { font-size: 16px; padding: 11px 18px; } header a:first-child { font-size: 22px; } }
+
+/* logotip */
+header a:first-child { display: inline-flex; align-items: center; gap: 12px; }
